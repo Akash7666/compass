@@ -1,0 +1,69 @@
+name: world_direction_compass
+description: "World Direction Compass — a real-world directional compass that points toward any searched destination on Earth."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- Sensors / Compass ---------------------------------------------------
+  # flutter_compass : exposes the fused device heading (magnetometer +
+  #                   accelerometer tilt-compensation) already calibrated by
+  #                   the platform. We further smooth it ourselves.
+  flutter_compass: ^0.8.0
+  # sensors_plus    : raw accelerometer / magnetometer / gyroscope streams used
+  #                   for our own sensor-fusion + motion / shake detection and
+  #                   tilt awareness.
+  sensors_plus: ^4.0.2
+
+  # --- Location ------------------------------------------------------------
+  # geolocator      : high-accuracy continuous GPS position stream, service
+  #                   status checks and permission helpers.
+  geolocator: ^11.0.0
+
+  # --- Permissions ---------------------------------------------------------
+  # permission_handler : unified Android 13+ runtime permission requests and
+  #                      "open app settings" deep link for denied-forever cases.
+  permission_handler: ^11.3.1
+
+  # --- Networking ----------------------------------------------------------
+  # dio             : robust HTTP client (timeouts, interceptors, cancellation)
+  #                   used for the Google Places / Geocoding REST APIs.
+  dio: ^5.4.3+1
+
+  # --- State / Routing -----------------------------------------------------
+  # flutter_riverpod : compile-safe, testable state management (MVVM view-models
+  #                    live in providers).
+  flutter_riverpod: ^2.5.1
+  # go_router        : declarative, deep-link friendly navigation.
+  go_router: ^14.1.0
+
+  # --- UI / Animation ------------------------------------------------------
+  # flutter_animate : concise declarative entrance / glow animations.
+  flutter_animate: ^4.5.0
+  # google_maps_flutter : embedded mini-map with markers + polyline.
+  google_maps_flutter: ^2.6.1
+
+  # --- Persistence ---------------------------------------------------------
+  # shared_preferences : lightweight local cache for favorites / recents so the
+  #                      app keeps working fully offline.
+  shared_preferences: ^2.2.3
+
+  # --- Misc ----------------------------------------------------------------
+  # vibration       : tactile haptic feedback when locking onto a destination.
+  vibration: ^1.9.0
+  # vector_math     : (already a Flutter transitive dep) used for matrix maths.
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.2
+
+flutter:
+  uses-material-design: true
